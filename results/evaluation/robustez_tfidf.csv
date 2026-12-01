@@ -1,0 +1,13 @@
+﻿caso,classe,confianca,palavras
+positivo claro,1,1.0,"[('adorei', 3.84), ('expectativas', 1.68), ('superou', 1.52)]"
+negativo claro,0,0.97,"[('horrível', -3.14), ('nunca', -1.15), ('compro', 0.13)]"
+misto,1,0.56,"[('péssima', -3.75), ('rápido', 2.17), ('qualidade', 0.85)]"
+negação,0,0.89,"[('ruim', -4.14), ('não', -3.21), ('gostei', 2.35)]"
+ironia,1,0.77,"[('ótimo', 3.85), ('quebrou', -2.22), ('primeiro', -0.96)]"
+vazio,1,0.68,[]
+só espaços,1,0.68,[]
+só pontuação,1,0.68,[]
+números,1,0.68,[]
+emoji,1,0.68,[]
+outro idioma,1,0.69,"[('this', 0.06), ('is', -0.02)]"
+texto muito longo,1,1.0,"[('ótimo', 10.95), ('produto', -0.66)]"
