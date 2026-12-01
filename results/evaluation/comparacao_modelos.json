@@ -1,0 +1,21 @@
+{
+  "baseline": {
+    "accuracy": 0.9405199975870182,
+    "precision": 0.9562697127269627,
+    "recall": 0.9595415276708579,
+    "f1_score": 0.9579028264025276
+  },
+  "bertimbau": {
+    "accuracy": 0.942,
+    "precision": 0.9480874316939891,
+    "recall": 0.9719887955182073,
+    "f1_score": 0.9598893499308437
+  },
+  "test_samples": {
+    "baseline": 16577,
+    "bertimbau": 500,
+    "same_test_set_size": false
+  },
+  "f1_difference": 0.0019865235283161864,
+  "conclusion": "A comparação não é totalmente justa porque os modelos foram avaliados em quantidades diferentes de exemplos de teste."
+}

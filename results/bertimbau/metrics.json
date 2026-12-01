@@ -1,0 +1,19 @@
+{
+  "model_name": "neuralmind/bert-base-portuguese-cased",
+  "train_samples": 2000,
+  "validation_samples": 500,
+  "test_samples": 500,
+  "max_length": 128,
+  "num_train_epochs": 1,
+  "device": "cpu",
+  "test": {
+    "loss": 0.19514241814613342,
+    "acuracia": 0.942,
+    "precisao": 0.9480874316939891,
+    "recall": 0.9719887955182073,
+    "f1_score": 0.9598893499308437,
+    "runtime": 46.5666,
+    "samples_per_second": 10.737,
+    "steps_per_second": 0.687
+  }
+}

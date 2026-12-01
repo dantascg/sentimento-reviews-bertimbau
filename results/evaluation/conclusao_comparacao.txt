@@ -1,0 +1,1 @@
+A comparação não é totalmente justa porque os modelos foram avaliados em quantidades diferentes de exemplos de teste.
