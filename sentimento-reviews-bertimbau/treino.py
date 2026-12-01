@@ -1,4 +1,5 @@
 import os
+import json
 import torch
 import numpy as np
 import pandas as pd
@@ -10,13 +11,16 @@ from transformers import AutoTokenizer, AutoModelForSequenceClassification, Trai
 from datasets import Dataset
 
 MODEL_NAME = "neuralmind/bert-base-portuguese-cased"
+RESULTS_DIR = "results/bertimbau"
+MODEL_DIR = os.path.join(RESULTS_DIR, "model")
+os.makedirs(RESULTS_DIR, exist_ok=True)
 device = "cuda" if torch.cuda.is_available() else "cpu"
 print(f"Executando no dispositivo: {device}")
 
 
-df_train = pd.read_csv("treino.csv")
-df_val = pd.read_csv("validacao.csv")
-df_test = pd.read_csv("teste.csv")
+df_train = pd.read_csv("data/processed/treino.csv")
+df_val = pd.read_csv("data/processed/validacao.csv")
+df_test = pd.read_csv("data/processed/teste.csv")
 
 def ajustar_colunas(df):
     colunas = [str(c).lower().strip() for c in df.columns]
@@ -88,15 +92,36 @@ trainer = Trainer(
 print("\n--- Iniciando o Treinamento Rápido ---")
 trainer.train()
 
+print("\n--- Salvando o modelo e o tokenizer ---")
+trainer.save_model(MODEL_DIR)
+tokenizer.save_pretrained(MODEL_DIR)
+
 print("\n--- Avaliando no Conjunto de Teste ---")
 predictions_output = trainer.predict(ds_test_tok)
 y_preds = np.argmax(predictions_output.predictions, axis=-1)
 y_true = predictions_output.label_ids
 
 print("\n================ MÉTRICAS FINAIS ================")
+test_metrics = {}
 for key, value in predictions_output.metrics.items():
     if "test_" in key:
-        print(f"{key.replace('test_', '').capitalize()}: {value:.4f}")
+        metric_name = key.replace("test_", "")
+        test_metrics[metric_name] = float(value)
+        print(f"{metric_name.capitalize()}: {value:.4f}")
+
+metrics = {
+    "model_name": MODEL_NAME,
+    "train_samples": len(ds_train_tok),
+    "validation_samples": len(ds_val_tok),
+    "test_samples": len(ds_test_tok),
+    "max_length": 128,
+    "num_train_epochs": 1,
+    "device": device,
+    "test": test_metrics,
+}
+with open(os.path.join(RESULTS_DIR, "metrics.json"), "w", encoding="utf-8") as file:
+    json.dump(metrics, file, ensure_ascii=False, indent=2)
+print(f"Métricas salvas em '{os.path.join(RESULTS_DIR, 'metrics.json')}'.")
 
 cm = confusion_matrix(y_true, y_preds)
 plt.figure(figsize=(6, 5))
@@ -105,5 +130,6 @@ plt.xlabel('Predito')
 plt.ylabel('Real')
 plt.title('Matriz de Confusão - BERTimbau')
 plt.tight_layout()
-plt.savefig('matriz_de_confusao.png')
-print("\nMatriz de confusão salva como 'matriz_de_confusao.png'!")
+confusion_matrix_path = os.path.join(RESULTS_DIR, "matriz_confusao_test.png")
+plt.savefig(confusion_matrix_path)
+print(f"\nMatriz de confusão salva como '{confusion_matrix_path}'!")
