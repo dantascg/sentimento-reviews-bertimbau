@@ -1,0 +1,68 @@
+COMANDOS DO PROJETO
+===================
+
+Execute todos os comandos a partir da raiz do repositório.
+
+1. Instalar dependências
+------------------------
+python -m pip install -r requirements.txt
+
+Se o comando python não funcionar no Windows, use o caminho da instalação:
+
+& "C:\Users\Lukdo\AppData\Local\Python\pythoncore-3.14-64\python.exe" -m pip install -r requirements.txt
+
+2. Treinar a baseline
+---------------------
+python src/baseline/train_baseline.py
+
+Saídas: results/baseline/
+
+3. Treinar o BERTimbau
+----------------------
+python src/bertimbau/train_bertimbau.py
+
+O treinamento usa uma amostra reduzida para permitir execução rápida em CPU:
+2.000 exemplos de treino, 500 de validação e 500 de teste.
+
+Saídas: results/bertimbau/
+
+4. Avaliar a baseline e analisar erros
+--------------------------------------
+python src/evaluation/avaliar_baseline.py
+python src/evaluation/gerar_graficos.py
+python src/evaluation/taxa_erro.py
+
+Saídas: results/evaluation/
+
+5. Comparar os modelos
+----------------------
+python src/evaluation/comparar_modelos.py
+
+Saídas principais:
+- results/evaluation/comparacao_modelos.csv
+- results/evaluation/comparacao_modelos.json
+- results/evaluation/comparacao_modelos.png
+- results/evaluation/conclusao_comparacao.txt
+
+6. Demonstração com uma nova avaliação
+--------------------------------------
+python demo/predict_sentiment.py --model baseline --text "Produto excelente e entrega rápida."
+
+Para usar o BERTimbau, o modelo treinado deve existir em:
+results/bertimbau/model/
+
+python demo/predict_sentiment.py --model bertimbau --text "Produto excelente e entrega rápida."
+
+7. Verificar a sintaxe dos scripts
+----------------------------------
+python -m py_compile src/baseline/train_baseline.py
+python -m py_compile src/bertimbau/train_bertimbau.py
+python -m py_compile src/evaluation/avaliar_baseline.py
+python -m py_compile src/evaluation/gerar_graficos.py
+python -m py_compile src/evaluation/comparar_modelos.py
+python -m py_compile demo/predict_sentiment.py
+
+8. Colab
+--------
+Abra notebooks/analise_sentimentos_colab.ipynb no Google Colab e execute as
+células em ordem. O notebook clona a branch final e executa o fluxo completo.

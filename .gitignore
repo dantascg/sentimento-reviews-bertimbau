@@ -1,0 +1,14 @@
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.ipynb_checkpoints/
+
+# Checkpoints e pesos grandes gerados localmente pelo fine-tuning
+results/bertimbau/model/
+results/bertimbau/checkpoints/
+resultados_bertimbau/
+
+# Arquivos temporários de execução
+*.log
+*.tmp

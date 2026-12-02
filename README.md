@@ -15,8 +15,9 @@ e comparar o desempenho de:
 -   **Modelo principal:** BERTimbau, com fine-tuning para classificação
     binária.
 
-Os dois modelos utilizam os mesmos conjuntos de treino, validação e
-teste, permitindo uma comparação justa.
+Os dois modelos utilizam os mesmos arquivos processados como origem e são
+avaliados no mesmo conjunto de teste. Para viabilizar o treinamento em CPU,
+o BERTimbau utiliza amostras reduzidas no treino e na validação.
 
 ## Dataset
 
@@ -74,10 +75,12 @@ JSON e as matrizes de confusão em CSV e PNG.
 
 ### Modelo principal --- BERTimbau
 
-Será utilizado o modelo pré-treinado
-`neuralmind/bert-base-portuguese-cased`, com fine-tuning para a tarefa
-de classificação binária. A implementação e o treinamento estão em
-desenvolvimento.
+Foi utilizado o modelo pré-treinado
+`neuralmind/bert-base-portuguese-cased`, com fine-tuning para classificação
+binária. O script está em `src/bertimbau/train_bertimbau.py` e usa 2.000
+exemplos de treino e 500 de validação para permitir execução em CPU. O teste
+permanece completo, com 16.577 exemplos, para permitir a comparação com a
+baseline.
 
 ## Resultados do baseline
 
@@ -95,8 +98,24 @@ classe positiva (rótulo 1), conforme a configuração padrão das métricas
 utilizadas no script.
 
 As matrizes de confusão correspondentes estão disponíveis em
-`results/baseline/`. A comparação final com o BERTimbau será
-acrescentada após o treinamento e a avaliação desse modelo.
+`results/baseline/`.
+
+### Resultados do BERTimbau e comparação
+
+Resultados registrados em `results/bertimbau/metrics.json` após a execução do
+treinamento:
+
+  Métrica                  Resultado no teste
+  ---------------------- -------------------
+  Acurácia (Accuracy)                 94,20%
+  Precisão (Precision)                94,81%
+  Revocação (Recall)                  97,20%
+  F1-score                            95,99%
+
+A tabela completa e a comparação estão em `results/evaluation/`. Como os dois
+modelos são avaliados no mesmo teste completo, a comparação do F1-score é mais
+consistente. A diferença final deve ser interpretada junto com a limitação de
+o BERTimbau ter sido treinado com uma amostra reduzida.
 
 ## Estrutura do repositório
 
@@ -122,10 +141,15 @@ results/
     matriz_confusao_*.png  # Matrizes de confusão em imagem
     *.joblib               # Vetorizador e classificador treinados
   bertimbau/               # Resultados do BERTimbau
+    metrics.json           # Métricas do treinamento reduzido
+    model/                 # Modelo salvo localmente após o treinamento
 
-notebooks/                 # Experimentos e análises
-demo/                      # Materiais para demonstração
+notebooks/
+  analise_sentimentos_colab.ipynb  # Notebook executável no Colab
+demo/
+  predict_sentiment.py     # Demonstração com nova avaliação
 docs/                      # Documentação do projeto
+COMANDOS.txt               # Comandos de instalação, execução e teste
 ```
 
 ## Tecnologias
@@ -138,7 +162,7 @@ docs/                      # Documentação do projeto
 -   Matplotlib e Seaborn
 -   Jupyter
 
-## Como executar o baseline
+## Como executar o projeto
 
 Recomenda-se Python 3.10 ou superior.
 
@@ -168,16 +192,30 @@ python -m pip install --upgrade pip
 pip install -r requirements.txt
 ```
 
-4.  Execute o treinamento e a avaliação do baseline a partir da raiz do
-    repositório:
+4.  Execute os scripts a partir da raiz do repositório:
 
 ``` bash
 python src/baseline/train_baseline.py
+python src/bertimbau/train_bertimbau.py
+python src/evaluation/avaliar_baseline.py
+python src/evaluation/gerar_graficos.py
+python src/evaluation/comparar_modelos.py
 ```
 
-O script utiliza por padrão os arquivos em `data/processed/` e salva os
-resultados em `results/baseline/`. Os caminhos podem ser personalizados
-pelos argumentos `--train`, `--validation`, `--test` e `--output-dir`.
+Os comandos detalhados estão em `COMANDOS.txt`. Para a demonstração:
+
+```bash
+python demo/predict_sentiment.py --model baseline --text "Produto excelente e entrega rápida."
+```
+
+O notebook `notebooks/analise_sentimentos_colab.ipynb` executa o fluxo no
+Google Colab.
+
+## Uso de inteligência artificial
+
+A inteligência artificial foi utilizada como apoio à organização do código,
+à documentação e à revisão da implementação. Os integrantes devem conhecer
+e explicar as decisões e os resultados apresentados.
 
 ## Equipe e responsabilidades
 
@@ -193,6 +231,6 @@ pelos argumentos `--train`, `--validation`, `--test` e `--output-dir`.
 -   [x] Preparação e divisão do dataset.
 -   [x] Implementação e avaliação do baseline TF-IDF + Regressão
     Logística.
--   [ ] Implementação e treinamento do BERTimbau.
--   [ ] Comparação final dos modelos e análise de erros.
--   [ ] Demonstração do projeto.
+-   [x] Implementação e treinamento experimental do BERTimbau.
+-   [x] Comparação dos modelos e análise de erros.
+-   [x] Notebook executável e demonstração básica.
