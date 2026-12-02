@@ -15,9 +15,10 @@ e comparar o desempenho de:
 -   **Modelo principal:** BERTimbau, com fine-tuning para classificação
     binária.
 
-Os dois modelos utilizam os mesmos arquivos processados como origem e são
-avaliados no mesmo conjunto de teste. Para viabilizar o treinamento em CPU,
-o BERTimbau utiliza amostras reduzidas no treino e na validação.
+Os dois modelos utilizam os mesmos arquivos processados como origem. Para
+viabilizar o treinamento em CPU, o BERTimbau foi treinado e avaliado em uma
+amostra reduzida; por isso, a comparação registrada é experimental e deve
+ser interpretada com essa limitação.
 
 ## Dataset
 
@@ -77,10 +78,9 @@ JSON e as matrizes de confusão em CSV e PNG.
 
 Foi utilizado o modelo pré-treinado
 `neuralmind/bert-base-portuguese-cased`, com fine-tuning para classificação
-binária. O script está em `src/bertimbau/train_bertimbau.py` e usa 2.000
-exemplos de treino e 500 de validação para permitir execução em CPU. O teste
-permanece completo, com 16.577 exemplos, para permitir a comparação com a
-baseline.
+binária. O script está em `src/bertimbau/train_bertimbau.py` e usa o
+conjunto reduzido de 2.000 exemplos de treino, 500 de validação e 500 de
+teste para permitir execução em CPU.
 
 ## Resultados do baseline
 
@@ -102,8 +102,7 @@ As matrizes de confusão correspondentes estão disponíveis em
 
 ### Resultados do BERTimbau e comparação
 
-Resultados registrados em `results/bertimbau/metrics.json` após a execução do
-treinamento:
+Resultados registrados em `results/bertimbau/metrics.json`:
 
   Métrica                  Resultado no teste
   ---------------------- -------------------
@@ -112,10 +111,11 @@ treinamento:
   Revocação (Recall)                  97,20%
   F1-score                            95,99%
 
-A tabela completa e a comparação estão em `results/evaluation/`. Como os dois
-modelos são avaliados no mesmo teste completo, a comparação do F1-score é mais
-consistente. A diferença final deve ser interpretada junto com a limitação de
-o BERTimbau ter sido treinado com uma amostra reduzida.
+A tabela completa e a comparação estão em `results/evaluation/`. O BERTimbau
+apresentou F1-score 0,20 ponto percentual acima da baseline, mas os modelos
+foram avaliados em quantidades diferentes de exemplos de teste: 16.577 na
+baseline e 500 no BERTimbau. Portanto, a diferença deve ser apresentada como
+um resultado experimental, não como uma conclusão definitiva.
 
 ## Estrutura do repositório
 

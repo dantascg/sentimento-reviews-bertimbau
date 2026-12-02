@@ -88,12 +88,14 @@ def main() -> None:
     test_tokenized = test_dataset.map(tokenize, batched=True)
 
     # Amostra reduzida para permitir execução rápida em CPU.
-    # O teste permanece completo para ser comparável ao teste da baseline.
     train_tokenized = train_tokenized.shuffle(seed=42).select(
         range(min(2000, len(train_tokenized)))
     )
     validation_tokenized = validation_tokenized.shuffle(seed=42).select(
         range(min(500, len(validation_tokenized)))
+    )
+    test_tokenized = test_tokenized.shuffle(seed=42).select(
+        range(min(500, len(test_tokenized)))
     )
 
     model = AutoModelForSequenceClassification.from_pretrained(
@@ -108,7 +110,7 @@ def main() -> None:
         save_strategy="epoch",
         learning_rate=2e-5,
         per_device_train_batch_size=16,
-        per_device_eval_batch_size=64,
+        per_device_eval_batch_size=16,
         num_train_epochs=1,
         weight_decay=0.01,
         load_best_model_at_end=True,
